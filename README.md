@@ -1,0 +1,58 @@
+# SSHRD checkm8 设备工具箱
+
+本项目由 **SwiftUI** 编写，支持 **Apple Silicon（arm64）** 与 **Intel（x86_64）** 架构，最低系统要求为 **macOS 12.0**。
+
+本项目基于 [iPh0ne4s/SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 的 SSHRD_Script 499 版本开发，并通过图形界面整合设备维护功能。
+
+## 功能说明
+
+### 正常模式可用
+
+设备保持正常模式并已越狱、安装相应服务时，可以使用：
+
+- **OpenSSH**：通过 USB 转发连接设备 SSH，默认端口为 `2222`。
+- **Hacktivate**：使用 OpenSSH 完成支持系统的伪激活操作。
+
+### 需要 SSH Ramdisk
+
+以下功能需要先制作并启动 SSH Ramdisk，设备进入 Ramdisk SSH 环境后再使用：
+
+- 制作 Ramdisk、启动 Ramdisk
+- 退出恢复模式
+- 激活文件备份与还原
+- FactoryData 提取与还原
+- 磁盘分区 Dump / Restore
+- NAND 全盘镜像与还原
+- SHSH Blob 提取
+- TrollStore 安装
+- kok3shi9 越狱注入
+
+
+## 项目改动与整合
+
+本项目在上游 SSHRD_Script 的基础上完成了以下工作：
+
+- FactoryData 相关功能
+- kok3shi9 越狱工具注入流程整合
+- OpenSSH 连接
+- Hacktivate伪激活
+- SwiftUI 图形界面
+
+
+## 鸣谢
+
+- [Nathan / verygenericname](https://github.com/verygenericname)：原始 [SSHRD_Script](https://github.com/verygenericname/SSHRD_Script) 及相关工具链；
+- [iPh0ne4s / Setup.app](https://github.com/iPh0ne4s)：[SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 改版与 SSHRD_Script 499 基础；
+- [LukeZGD](https://github.com/LukeZGD)：[Legacy-iOS-Kit](https://github.com/LukeZGD/Legacy-iOS-Kit)、OpenSSH 和设备处理相关参考；
+- [libimobiledevice](https://github.com/libimobiledevice)：ideviceinfo、afcclient、idevicediagnostics 等设备工具；
+- [OpenSSL](https://github.com/openssl)：内置工具使用的加密库；
+- [kok3shidoll](https://github.com/kok3shidoll)：[kok3shi9](https://github.com/kok3shidoll/kok3shi9) 越狱工具；
+- [0x7ff](https://github.com/0x7ff)：[gaster](https://github.com/0x7ff/gaster) 与 checkm8 相关工具；
+- [dayt0n](https://github.com/dayt0n)：[kairos](https://github.com/dayt0n/kairos)；
+- [tihmstar](https://github.com/tihmstar)：[img4tool](https://github.com/tihmstar/img4tool)、iBoot64Patcher、pzb；
+- [xerub](https://github.com/xerub)：[img4](https://github.com/xerub/img4)；
+- [axi0mX](https://github.com/axi0mX)：[ipwndfu](https://github.com/axi0mX/ipwndfu) 与 checkm8 漏洞利用研究。
+
+如果对你有帮助，请给一个Star！万分感谢！
+本项目兴趣使然，Enjoy it
+

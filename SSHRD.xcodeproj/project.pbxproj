@@ -1,0 +1,596 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5B02CB54302049B1001178EE /* SSHRD_Script_499 in Resources */ = {isa = PBXBuildFile; fileRef = 5B02CB53302049B1001178EE /* SSHRD_Script_499 */; };
+		5BF468B1301F280800922E7A /* SSHRDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF468B0301F280800922E7A /* SSHRDApp.swift */; };
+		5BF468B3301F280800922E7A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF468B2301F280800922E7A /* ContentView.swift */; };
+		5BF468B5301F280900922E7A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5BF468B4301F280900922E7A /* Assets.xcassets */; };
+		5BF468B8301F280900922E7A /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5BF468B7301F280900922E7A /* Preview Assets.xcassets */; };
+		5BF468C3301F280A00922E7A /* SSHRDTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF468C2301F280A00922E7A /* SSHRDTests.swift */; };
+		5BF468CD301F280A00922E7A /* SSHRDUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF468CC301F280A00922E7A /* SSHRDUITests.swift */; };
+		5BF468CF301F280A00922E7A /* SSHRDUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF468CE301F280A00922E7A /* SSHRDUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		5BF468BF301F280A00922E7A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BF468A5301F280800922E7A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5BF468AC301F280800922E7A;
+			remoteInfo = SSHRD;
+		};
+		5BF468C9301F280A00922E7A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BF468A5301F280800922E7A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 5BF468AC301F280800922E7A;
+			remoteInfo = SSHRD;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5B02CB53302049B1001178EE /* SSHRD_Script_499 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = SSHRD_Script_499; sourceTree = "<group>"; };
+		5BF468AD301F280800922E7A /* SSHRD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SSHRD.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5BF468B0301F280800922E7A /* SSHRDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHRDApp.swift; sourceTree = "<group>"; };
+		5BF468B2301F280800922E7A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5BF468B4301F280900922E7A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5BF468B7301F280900922E7A /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		5BF468B9301F280900922E7A /* SSHRD.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SSHRD.entitlements; sourceTree = "<group>"; };
+		5BF468BE301F280A00922E7A /* SSHRDTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SSHRDTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5BF468C2301F280A00922E7A /* SSHRDTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHRDTests.swift; sourceTree = "<group>"; };
+		5BF468C8301F280A00922E7A /* SSHRDUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SSHRDUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5BF468CC301F280A00922E7A /* SSHRDUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHRDUITests.swift; sourceTree = "<group>"; };
+		5BF468CE301F280A00922E7A /* SSHRDUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHRDUITestsLaunchTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		5BF468AA301F280800922E7A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF468BB301F280A00922E7A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF468C5301F280A00922E7A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		5BF468A4301F280800922E7A = {
+			isa = PBXGroup;
+			children = (
+				5B02CB53302049B1001178EE /* SSHRD_Script_499 */,
+				5BF468AF301F280800922E7A /* SSHRD */,
+				5BF468C1301F280A00922E7A /* SSHRDTests */,
+				5BF468CB301F280A00922E7A /* SSHRDUITests */,
+				5BF468AE301F280800922E7A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5BF468AE301F280800922E7A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5BF468AD301F280800922E7A /* SSHRD.app */,
+				5BF468BE301F280A00922E7A /* SSHRDTests.xctest */,
+				5BF468C8301F280A00922E7A /* SSHRDUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5BF468AF301F280800922E7A /* SSHRD */ = {
+			isa = PBXGroup;
+			children = (
+				5BF468B0301F280800922E7A /* SSHRDApp.swift */,
+				5BF468B2301F280800922E7A /* ContentView.swift */,
+				5BF468B4301F280900922E7A /* Assets.xcassets */,
+				5BF468B9301F280900922E7A /* SSHRD.entitlements */,
+				5BF468B6301F280900922E7A /* Preview Content */,
+			);
+			path = SSHRD;
+			sourceTree = "<group>";
+		};
+		5BF468B6301F280900922E7A /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				5BF468B7301F280900922E7A /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		5BF468C1301F280A00922E7A /* SSHRDTests */ = {
+			isa = PBXGroup;
+			children = (
+				5BF468C2301F280A00922E7A /* SSHRDTests.swift */,
+			);
+			path = SSHRDTests;
+			sourceTree = "<group>";
+		};
+		5BF468CB301F280A00922E7A /* SSHRDUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5BF468CC301F280A00922E7A /* SSHRDUITests.swift */,
+				5BF468CE301F280A00922E7A /* SSHRDUITestsLaunchTests.swift */,
+			);
+			path = SSHRDUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		5BF468AC301F280800922E7A /* SSHRD */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BF468D2301F280A00922E7A /* Build configuration list for PBXNativeTarget "SSHRD" */;
+			buildPhases = (
+				5BF468A9301F280800922E7A /* Sources */,
+				5BF468AA301F280800922E7A /* Frameworks */,
+				5BF468AB301F280800922E7A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SSHRD;
+			productName = SSHRD;
+			productReference = 5BF468AD301F280800922E7A /* SSHRD.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5BF468BD301F280A00922E7A /* SSHRDTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BF468D5301F280A00922E7A /* Build configuration list for PBXNativeTarget "SSHRDTests" */;
+			buildPhases = (
+				5BF468BA301F280A00922E7A /* Sources */,
+				5BF468BB301F280A00922E7A /* Frameworks */,
+				5BF468BC301F280A00922E7A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5BF468C0301F280A00922E7A /* PBXTargetDependency */,
+			);
+			name = SSHRDTests;
+			productName = SSHRDTests;
+			productReference = 5BF468BE301F280A00922E7A /* SSHRDTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		5BF468C7301F280A00922E7A /* SSHRDUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5BF468D8301F280A00922E7A /* Build configuration list for PBXNativeTarget "SSHRDUITests" */;
+			buildPhases = (
+				5BF468C4301F280A00922E7A /* Sources */,
+				5BF468C5301F280A00922E7A /* Frameworks */,
+				5BF468C6301F280A00922E7A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5BF468CA301F280A00922E7A /* PBXTargetDependency */,
+			);
+			name = SSHRDUITests;
+			productName = SSHRDUITests;
+			productReference = 5BF468C8301F280A00922E7A /* SSHRDUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5BF468A5301F280800922E7A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1520;
+				TargetAttributes = {
+					5BF468AC301F280800922E7A = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					5BF468BD301F280A00922E7A = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 5BF468AC301F280800922E7A;
+					};
+					5BF468C7301F280A00922E7A = {
+						CreatedOnToolsVersion = 15.2;
+						TestTargetID = 5BF468AC301F280800922E7A;
+					};
+				};
+			};
+			buildConfigurationList = 5BF468A8301F280800922E7A /* Build configuration list for PBXProject "SSHRD" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 5BF468A4301F280800922E7A;
+			productRefGroup = 5BF468AE301F280800922E7A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5BF468AC301F280800922E7A /* SSHRD */,
+				5BF468BD301F280A00922E7A /* SSHRDTests */,
+				5BF468C7301F280A00922E7A /* SSHRDUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		5BF468AB301F280800922E7A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B02CB54302049B1001178EE /* SSHRD_Script_499 in Resources */,
+				5BF468B8301F280900922E7A /* Preview Assets.xcassets in Resources */,
+				5BF468B5301F280900922E7A /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF468BC301F280A00922E7A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF468C6301F280A00922E7A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5BF468A9301F280800922E7A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BF468B3301F280800922E7A /* ContentView.swift in Sources */,
+				5BF468B1301F280800922E7A /* SSHRDApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF468BA301F280A00922E7A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BF468C3301F280A00922E7A /* SSHRDTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5BF468C4301F280A00922E7A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5BF468CD301F280A00922E7A /* SSHRDUITests.swift in Sources */,
+				5BF468CF301F280A00922E7A /* SSHRDUITestsLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5BF468C0301F280A00922E7A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5BF468AC301F280800922E7A /* SSHRD */;
+			targetProxy = 5BF468BF301F280A00922E7A /* PBXContainerItemProxy */;
+		};
+		5BF468CA301F280A00922E7A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 5BF468AC301F280800922E7A /* SSHRD */;
+			targetProxy = 5BF468C9301F280A00922E7A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		5BF468D0301F280A00922E7A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5BF468D1301F280A00922E7A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		5BF468D3301F280A00922E7A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = SSHRD/SSHRD.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = none;
+				DEVELOPMENT_ASSET_PATHS = "\"SSHRD/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rlyuu.SSHRD;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		5BF468D4301F280A00922E7A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CODE_SIGN_ENTITLEMENTS = SSHRD/SSHRD.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = none;
+				DEVELOPMENT_ASSET_PATHS = "\"SSHRD/Preview Content\"";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rlyuu.SSHRD;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5BF468D6301F280A00922E7A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 584BPD338V;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.idk.SSHRDTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SSHRD.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SSHRD";
+			};
+			name = Debug;
+		};
+		5BF468D7301F280A00922E7A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 584BPD338V;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.idk.SSHRDTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SSHRD.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SSHRD";
+			};
+			name = Release;
+		};
+		5BF468D9301F280A00922E7A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 584BPD338V;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.idk.SSHRDUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = SSHRD;
+			};
+			name = Debug;
+		};
+		5BF468DA301F280A00922E7A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 584BPD338V;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.idk.SSHRDUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = SSHRD;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		5BF468A8301F280800922E7A /* Build configuration list for PBXProject "SSHRD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BF468D0301F280A00922E7A /* Debug */,
+				5BF468D1301F280A00922E7A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5BF468D2301F280A00922E7A /* Build configuration list for PBXNativeTarget "SSHRD" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BF468D3301F280A00922E7A /* Debug */,
+				5BF468D4301F280A00922E7A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5BF468D5301F280A00922E7A /* Build configuration list for PBXNativeTarget "SSHRDTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BF468D6301F280A00922E7A /* Debug */,
+				5BF468D7301F280A00922E7A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5BF468D8301F280A00922E7A /* Build configuration list for PBXNativeTarget "SSHRDUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BF468D9301F280A00922E7A /* Debug */,
+				5BF468DA301F280A00922E7A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5BF468A5301F280800922E7A /* Project object */;
+}

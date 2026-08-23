@@ -1,0 +1,4 @@
+tar -xvzf /mnt1/freeze.tar.gz -C /mnt1; tar -xvf /mnt1/kok3shi9.tar -C /mnt1; tar -xvf /mnt1/launchctl.tar -C /mnt1
+
+Reboot, if cydia icon does not appear, erase device. Use Legacy iOS Kit to SSH into device (Data Management, connect to SSH), run tar -xvzf /freeze.tar.gz -C /
+Finally, delete freeze.tar.gz, kok3shi9.tar, launchctl.tar
