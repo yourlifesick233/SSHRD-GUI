@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		5B02CB54302049B1001178EE /* SSHRD_Script_499 in Resources */ = {isa = PBXBuildFile; fileRef = 5B02CB53302049B1001178EE /* SSHRD_Script_499 */; };
+		5B02CB54302049B1001178EE /* SSHRD_Script_500 in Resources */ = {isa = PBXBuildFile; fileRef = 5B02CB53302049B1001178EE /* SSHRD_Script_500 */; };
 		5BF468B1301F280800922E7A /* SSHRDApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF468B0301F280800922E7A /* SSHRDApp.swift */; };
 		5BF468B3301F280800922E7A /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BF468B2301F280800922E7A /* ContentView.swift */; };
 		5BF468B5301F280900922E7A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5BF468B4301F280900922E7A /* Assets.xcassets */; };
@@ -35,7 +35,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		5B02CB53302049B1001178EE /* SSHRD_Script_499 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = SSHRD_Script_499; sourceTree = "<group>"; };
+		5B02CB53302049B1001178EE /* SSHRD_Script_500 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = SSHRD_Script_500; sourceTree = "<group>"; };
 		5BF468AD301F280800922E7A /* SSHRD.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SSHRD.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5BF468B0301F280800922E7A /* SSHRDApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SSHRDApp.swift; sourceTree = "<group>"; };
 		5BF468B2301F280800922E7A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -77,7 +77,7 @@
 		5BF468A4301F280800922E7A = {
 			isa = PBXGroup;
 			children = (
-				5B02CB53302049B1001178EE /* SSHRD_Script_499 */,
+				5B02CB53302049B1001178EE /* SSHRD_Script_500 */,
 				5BF468AF301F280800922E7A /* SSHRD */,
 				5BF468C1301F280A00922E7A /* SSHRDTests */,
 				5BF468CB301F280A00922E7A /* SSHRDUITests */,
@@ -236,7 +236,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5B02CB54302049B1001178EE /* SSHRD_Script_499 in Resources */,
+				5B02CB54302049B1001178EE /* SSHRD_Script_500 in Resources */,
 				5BF468B8301F280900922E7A /* Preview Assets.xcassets in Resources */,
 				5BF468B5301F280900922E7A /* Assets.xcassets in Resources */,
 			);
@@ -441,7 +441,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rlyuu.SSHRD;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -471,7 +471,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 1.1.0;
+				MARKETING_VERSION = 1.2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.rlyuu.SSHRD;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

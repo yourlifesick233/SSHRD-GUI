@@ -32,6 +32,7 @@ final class LanguageManager: ObservableObject {
         "基础与引导指令": "Basic & Boot",
         "连接 SSH": "Connect SSH",
         "OpenSSH": "OpenSSH",
+        "注入 OpenSSH": "Inject OpenSSH",
         "Hacktivate 伪激活（需要openssh）": "Hacktivate (requires openssh)",
         "退出恢复模式": "Exit Recovery Mode",
         "重启设备": "Restart Device",
@@ -40,6 +41,8 @@ final class LanguageManager: ObservableObject {
         "激活文件备份/还原": "Backup / Restore Activation",
         "备份激活文件": "Backup Activation",
         "还原激活文件": "Restore Activation",
+        "备份激活文件 (OpenSSH)": "Backup Activation (OpenSSH)",
+        "还原激活文件 (OpenSSH)": "Restore Activation (OpenSSH)",
         "备份激活文件 (HFS)": "Backup Activation (HFS)",
         "还原激活文件 (HFS)": "Restore Activation (HFS)",
         "FactoryData 管理": "FactoryData Management",
@@ -64,6 +67,14 @@ final class LanguageManager: ObservableObject {
         "停止": "Stop",
         "继续": "Continue",
         "确定": "OK",
+        "OpenSSH 注入失败": "OpenSSH injection failed",
+        "脚本执行失败，请查看控制台输出。": "The script failed. Check the console output.",
+        "命令执行失败": "Command failed",
+        "检测到脚本错误，请查看控制台输出。": "A script error was detected. Check the console output.",
+        "未读取到序列号": "Serial Number Unavailable",
+        "请进入恢复模式获取序列号，并修改备份激活文件文件夹的名称。": "Enter recovery mode to obtain the serial number, then rename the activation backup folder.",
+        "需要先越狱": "Jailbreak Required",
+        "未检测到 /mnt1/.cydia_no_stash，请先完成越狱后再注入 OpenSSH。": "The /mnt1/.cydia_no_stash marker was not found. Jailbreak the device before injecting OpenSSH.",
         "输入 iOS 版本生成 Ramdisk": "Enter iOS version to build ramdisk",
         "💡 iOS 7-9 → 使用 10.0.1  |  iOS 10+ → 使用本机版本": "💡 iOS 7-9 → use 10.0.1  |  iOS 10+ → use the device version",
         "制作 Ramdisk": "Build Ramdisk",
@@ -132,6 +143,7 @@ final class LanguageManager: ObservableObject {
         "确认安装 kok3shi9 越狱？": "Install the kok3shi9 jailbreak?",
         "是否重启设备？": "Restart the device?",
         "是否现在重启设备以生效？": "Restart now to apply changes?",
+        "Hacktivate 已完成。是否现在重启设备以使更改生效？": "Hacktivate is complete. Restart now to apply the changes?",
         "确认设备状态": "Confirm Device State",
         "设备是否已回到锁屏/主屏幕？\n确认后继续完成越狱。": "Is the device back at the lock/home screen?\nConfirm to continue the jailbreak.",
         "按回车返回": "Press Enter to Return",
@@ -241,6 +253,7 @@ struct ContentView: View {
             ToolSection(title: lang.tr("基础与引导指令"), tools: [
                 ToolAction(title: lang.tr("连接 SSH"), icon: "terminal.fill", color: .purple, arg: "ssh", openInTerminal: true),
                 ToolAction(title: lang.tr("OpenSSH"), icon: "cable.connector", color: .teal, arg: "openssh", openInTerminal: true),
+                ToolAction(title: lang.tr("注入 OpenSSH"), icon: "shippingbox.fill", color: .orange, arg: "--inject-openssh"),
                 ToolAction(title: lang.tr("Hacktivate 伪激活（需要openssh）"), icon: "bolt.shield.fill", color: .orange, arg: "hacktivate"),
                 ToolAction(title: lang.tr("退出恢复模式"), icon: "arrow.triangle.pull", color: .yellow, arg: "--exit-recovery"),
                 ToolAction(title: lang.tr("重启设备"), icon: "restart.circle.fill", color: .indigo, arg: "reboot"),
@@ -251,6 +264,8 @@ struct ContentView: View {
             ToolSection(title: lang.tr("激活文件备份/还原"), tools: [
                 ToolAction(title: lang.tr("备份激活文件"), icon: "arrow.down.doc.fill", color: .green, arg: "--backup-activation", syncTarget: "activation_records"),
                 ToolAction(title: lang.tr("还原激活文件"), icon: "arrow.up.doc.fill", color: .blue, arg: "--restore-activation"),
+                ToolAction(title: lang.tr("备份激活文件 (OpenSSH)"), icon: "arrow.down.circle.fill", color: .teal, arg: "--backup-activation-openssh", syncTarget: "activation_records"),
+                ToolAction(title: lang.tr("还原激活文件 (OpenSSH)"), icon: "arrow.up.circle.fill", color: .orange, arg: "--restore-activation-openssh"),
                 ToolAction(title: lang.tr("备份激活文件 (HFS)"), icon: "arrow.down.doc", color: .mint, arg: "--backup-activation-hfs", syncTarget: "activation_records"),
                 ToolAction(title: lang.tr("还原激活文件 (HFS)"), icon: "arrow.up.doc", color: .cyan, arg: "--restore-activation-hfs"),
             ]),
@@ -502,8 +517,11 @@ struct ContentView: View {
                     }
                 }
                 
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: 160))], spacing: 10) {
-                        ForEach(section.tools) { tool in
+                let columns = section.title == lang.tr("激活文件备份/还原")
+                    ? [GridItem(.flexible()), GridItem(.flexible())]
+                    : [GridItem(.adaptive(minimum: 160))]
+                LazyVGrid(columns: columns, spacing: 10) {
+                    ForEach(section.tools) { tool in
                         ActionButton(title: tool.title, icon: tool.icon, color: tool.color) {
                             if let localAction = tool.localAction {
                                 runner.openLocalFolder(localAction)
@@ -1646,15 +1664,15 @@ class ScriptRunner: ObservableObject {
 
     static func locateScriptFolder() -> String? {
         if let resourcePath = Bundle.main.resourcePath {
-            let scriptPath = (resourcePath as NSString).appendingPathComponent("SSHRD_Script_499/sshrd.sh")
+            let scriptPath = (resourcePath as NSString).appendingPathComponent("SSHRD_Script_500/sshrd.sh")
             if FileManager.default.fileExists(atPath: scriptPath) {
-                return (resourcePath as NSString).appendingPathComponent("SSHRD_Script_499")
+                return (resourcePath as NSString).appendingPathComponent("SSHRD_Script_500")
             }
         }
         if let path = Bundle.main.path(forResource: "sshrd", ofType: "sh") {
             return (path as NSString).deletingLastPathComponent
         }
-        if let path = Bundle.main.path(forResource: "sshrd", ofType: "sh", inDirectory: "SSHRD_Script_499") {
+        if let path = Bundle.main.path(forResource: "sshrd", ofType: "sh", inDirectory: "SSHRD_Script_500") {
             return (path as NSString).deletingLastPathComponent
         }
         return nil
@@ -1913,24 +1931,63 @@ class ScriptRunner: ObservableObject {
         }
         
         let lowered = promptScanBuffer.lowercased()
+
+        // The injection script reports this marker when the device is not jailbroken.
+        if lowered.contains("cydia_no_stash") &&
+            !consumedPromptKeys.contains("openssh_injection_jailbreak") {
+            consumedPromptKeys.insert("openssh_injection_jailbreak")
+            DispatchQueue.main.async {
+                let alert = NSAlert()
+                alert.messageText = LanguageManager.tr("需要先越狱")
+                alert.informativeText = LanguageManager.tr("未检测到 /mnt1/.cydia_no_stash，请先完成越狱后再注入 OpenSSH。")
+                alert.alertStyle = .warning
+                alert.addButton(withTitle: LanguageManager.tr("确定"))
+                alert.runModal()
+            }
+        } else if lowered.contains("serial_unavailable") &&
+                    !consumedPromptKeys.contains("openssh_serial_unavailable") {
+            consumedPromptKeys.insert("openssh_serial_unavailable")
+            DispatchQueue.main.async {
+                let alert = NSAlert()
+                alert.messageText = LanguageManager.tr("未读取到序列号")
+                alert.informativeText = LanguageManager.tr("请进入恢复模式获取序列号，并修改备份激活文件文件夹的名称。")
+                alert.alertStyle = .warning
+                alert.addButton(withTitle: LanguageManager.tr("确定"))
+                alert.runModal()
+            }
+        } else if (lowered.contains("[error]") || lowered.contains("[err]")) &&
+                    !consumedPromptKeys.contains("script_error_alert") {
+            consumedPromptKeys.insert("script_error_alert")
+            DispatchQueue.main.async {
+                let alert = NSAlert()
+                alert.messageText = LanguageManager.tr("命令执行失败")
+                alert.informativeText = LanguageManager.tr("检测到脚本错误，请查看控制台输出。")
+                alert.alertStyle = .critical
+                alert.addButton(withTitle: LanguageManager.tr("确定"))
+                alert.runModal()
+            }
+        }
         
         // key avoids double-popups when both precursor stdout and read -p stderr match
         let matched: (key: String, ScriptInputKind, String, String)? = {
             if lowered.contains("enter ssh password") {
                 return ("ssh_password", .password, LanguageManager.tr("SSH 密码"), LanguageManager.tr("请输入设备的 SSH 密码"))
             }
-            if lowered.contains("use default password")
-                || lowered.contains("starting hacktivation")
-                || (lowered.contains("make sure your device is jailbroken") && lowered.contains("openssh")) {
+            if lowered.contains("use default password 'alpine'")
+                || lowered.contains("use default password alpine") {
                 return ("default_password", .confirmYN, LanguageManager.tr("使用默认密码？"), LanguageManager.tr("是否使用默认密码 alpine？\n选「否」会再弹出密码输入框。"))
             }
             if lowered.contains("this will install kok3shi9")
                 || (lowered.contains("continue?") && lowered.contains("y/n")) {
                 return ("kok3shi9_continue", .confirmYN, LanguageManager.tr("是否继续？"), LanguageManager.tr("确认安装 kok3shi9 越狱？"))
             }
-            if lowered.contains("reboot device now")
-                || lowered.contains("jailbreak files installed successfully")
-                || lowered.contains("hacktivation completed") {
+            if lowered.contains("reboot device now") {
+                let message = lowered.contains("hacktivation completed")
+                    ? LanguageManager.tr("Hacktivate 已完成。是否现在重启设备以使更改生效？")
+                    : LanguageManager.tr("是否现在重启设备以生效？")
+                return ("reboot_now", .confirmYN, LanguageManager.tr("是否重启设备？"), message)
+            }
+            if lowered.contains("jailbreak files installed successfully") {
                 return ("reboot_now", .confirmYN, LanguageManager.tr("是否重启设备？"), LanguageManager.tr("是否现在重启设备以生效？"))
             }
             if lowered.contains("is the device back")
@@ -2047,6 +2104,14 @@ class ScriptRunner: ObservableObject {
                         self.appendOutput("\n[System] 命令执行完毕。\n")
                     } else {
                         self.appendOutput("\n[System] 命令已停止或执行失败（状态码 \(terminationStatus)）。\n")
+                        if arg == "--inject-openssh" {
+                            let alert = NSAlert()
+                            alert.messageText = LanguageManager.tr("OpenSSH 注入失败")
+                            alert.informativeText = "\(LanguageManager.tr("脚本执行失败，请查看控制台输出。")) (status \(terminationStatus))"
+                            alert.alertStyle = .critical
+                            alert.addButton(withTitle: LanguageManager.tr("确定"))
+                            alert.runModal()
+                        }
                     }
                     if terminationStatus == 0, let target = syncTarget {
                         self.syncSpecificTarget(scriptDir: scriptDir, target: target)

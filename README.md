@@ -2,7 +2,14 @@
 
 本项目由 **SwiftUI** 编写，支持 **Apple Silicon（arm64）** 与 **Intel（x86_64）** 架构，最低系统要求为 **macOS 12.0**。
 
-本项目基于 [iPh0ne4s/SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 的 SSHRD_Script 499 版本开发，并通过图形界面整合设备维护功能。
+本项目基于 [iPh0ne4s/SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 的 SSHRD_Script 500 版本开发，并通过图形界面整合设备维护功能。
+
+## 更新日志
+2026/8/31 
+- 更新项目为 SSHRD_Script 500 版本，修改了sshrd.sh和ssh.tar.gz
+- 新增功能：OpenSSH插件注入，通过OpenSSH备份激活文件与还原激活文件
+- 修复英文映射不完全
+- 修复部分bug
 
 ## 功能说明
 
@@ -12,20 +19,21 @@
 
 - **OpenSSH**：通过 USB 转发连接设备 SSH，默认端口为 `2222`。
 - **Hacktivate**：使用 OpenSSH 完成支持系统的伪激活操作。
+- --backup-activation-openssh:通过 OpenSSH 完成激活文件的备份。
+- --restore-activation-openssh:通过 OpenSSH 完成激活文件的还原。
 
 ### 需要 SSH Ramdisk
 
 以下功能需要先制作并启动 SSH Ramdisk，设备进入 Ramdisk SSH 环境后再使用：
 
-- 制作 Ramdisk、启动 Ramdisk
-- 退出恢复模式
 - 激活文件备份与还原
 - FactoryData 提取与还原
 - 磁盘分区 Dump / Restore
 - NAND 全盘镜像与还原
 - SHSH Blob 提取
 - TrollStore 安装
-- kok3shi9 越狱注入
+- kok3shi9越狱 注入
+- Openssh 注入
 
 
 ## 项目改动与整合
@@ -37,12 +45,14 @@
 - OpenSSH 连接
 - Hacktivate伪激活
 - SwiftUI 图形界面
+- OpenSSH 注入
+- OpenSSH 提取/还原激活文件
 
 
 ## 鸣谢
 
 - [Nathan / verygenericname](https://github.com/verygenericname)：原始 [SSHRD_Script](https://github.com/verygenericname/SSHRD_Script) 及相关工具链；
-- [iPh0ne4s / Setup.app](https://github.com/iPh0ne4s)：[SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 改版与 SSHRD_Script 499 基础；
+- [iPh0ne4s / Setup.app](https://github.com/iPh0ne4s)：[SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 改版与 SSHRD_Script 500 基础；
 - [LukeZGD](https://github.com/LukeZGD)：[Legacy-iOS-Kit](https://github.com/LukeZGD/Legacy-iOS-Kit)、OpenSSH 和设备处理相关参考；
 - [libimobiledevice](https://github.com/libimobiledevice)：ideviceinfo、afcclient、idevicediagnostics 等设备工具；
 - [OpenSSL](https://github.com/openssl)：内置工具使用的加密库；
@@ -55,4 +65,3 @@
 
 如果对你有帮助，请给一个Star！万分感谢！
 本项目兴趣使然，Enjoy it
-
