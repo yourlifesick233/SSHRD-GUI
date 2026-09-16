@@ -200,17 +200,71 @@ elif [ "$1" = '--backup-activation-openssh' ] || [ "$1" = '--restore-activation-
         fi
     }
 
+    # Resolve the device UDID before probing OpenSSH; it is required to enter recovery mode.
+    IDEVICEINFO_BIN=""
+    if command -v ideviceinfo > /dev/null 2>&1; then
+        IDEVICEINFO_BIN="$(command -v ideviceinfo)"
+    elif [ -x "$(uname)/$(uname -m)/ideviceinfo" ]; then
+        IDEVICEINFO_BIN="$(uname)/$(uname -m)/ideviceinfo"
+    fi
+    device_udid=""
+    if [ -n "$IDEVICEINFO_BIN" ]; then
+        device_udid=$("$IDEVICEINFO_BIN" -s -k UniqueDeviceID 2>/dev/null | tr -d '\r\n')
+        [ -n "$device_udid" ] || device_udid=$("$IDEVICEINFO_BIN" -k UniqueDeviceID 2>/dev/null | tr -d '\r\n')
+    fi
+    ENTER_RECOVERY_BIN=""
+    if command -v ideviceenterrecovery > /dev/null 2>&1; then
+        ENTER_RECOVERY_BIN="$(command -v ideviceenterrecovery)"
+    elif [ -x "$(uname)/$(uname -m)/ideviceenterrecovery" ]; then
+        ENTER_RECOVERY_BIN="$(uname)/$(uname -m)/ideviceenterrecovery"
+    fi
+    recovery_serial=""
     version_plist="/tmp/sshrd-openssh-SystemVersion.plist"
     rm -f "$version_plist"
-    if ! ssh_device "test -f /System/Library/CoreServices/SystemVersion.plist"; then
-        echo_error "[ERROR] Failed to find /System/Library/CoreServices/SystemVersion.plist. Make sure the device is booted normally and OpenSSH is available."
+    if ! ssh_device "test -f /System/Library/CoreServices/SystemVersion.plist" || \
+       ! scp_from_device "/System/Library/CoreServices/SystemVersion.plist" "$version_plist" > /dev/null 2>&1; then
+        # A missing SystemVersion.plist means OpenSSH is not usable (or the device is
+        # locked/not in normal mode). Enter recovery temporarily to obtain SRNM.
+        if [ "$action" != '--backup-activation-openssh' ] || [ -z "$device_udid" ] || [ -z "$ENTER_RECOVERY_BIN" ]; then
+            echo_error "[ERROR] Failed to read SystemVersion.plist through OpenSSH"
+            stop_openssh_proxy
+            exit 1
+        fi
+        echo_warn "[SERIAL_RECOVERY] SystemVersion.plist could not be read; entering recovery mode to obtain the serial number"
         stop_openssh_proxy
-        exit 1
-    fi
-    if ! scp_from_device "/System/Library/CoreServices/SystemVersion.plist" "$version_plist" > /dev/null 2>&1; then
-        echo_error "[ERROR] Failed to read SystemVersion.plist through OpenSSH"
-        stop_openssh_proxy
-        exit 1
+        "$ENTER_RECOVERY_BIN" "$device_udid"
+        recovery_tool="$(uname)/$(uname -m)/irecovery"
+        recovery_ready=0
+        for _ in $(seq 1 60); do
+            recovery_query=$("$recovery_tool" -q 2>/dev/null || true)
+            if printf '%s\n' "$recovery_query" | grep -qiE 'MODE: Recovery|MODE: recovery'; then
+                recovery_serial=$(printf '%s\n' "$recovery_query" | awk -F': *' '/^(SRNM|SERIAL|SERIALNUMBER):/{print $2; exit}' | tr -d '\r[:space:]')
+                recovery_ready=1
+                break
+            fi
+            sleep 1
+        done
+        if [ "$recovery_ready" -ne 1 ] || [ -z "$recovery_serial" ]; then
+            echo_error "[ERROR] Failed to enter recovery mode or read the device serial number"
+            exit 1
+        fi
+        echo_text "Serial number obtained in recovery mode: $recovery_serial"
+        "$recovery_tool" -n > /dev/null 2>&1 || true
+        read -p "$(echo_text "Is the device back at the lock screen/home screen after exiting recovery? (yes/YES): ")" boot_confirm
+        if [ "$boot_confirm" != "yes" ] && [ "$boot_confirm" != "YES" ]; then
+            echo_error "[ERROR] Device was not confirmed as booted normally"
+            exit 1
+        fi
+        killall iproxy > /dev/null 2>&1 || true
+        "$(uname)"/"$(uname -m)"/iproxy 2222 22 -s 127.0.0.1 > /dev/null 2>&1 &
+        iproxy_pid=$!
+        sleep 3
+        if ! ssh_device "test -f /System/Library/CoreServices/SystemVersion.plist" || \
+           ! scp_from_device "/System/Library/CoreServices/SystemVersion.plist" "$version_plist" > /dev/null 2>&1; then
+            echo_error "[ERROR] OpenSSH is still unavailable after returning to normal mode"
+            stop_openssh_proxy
+            exit 1
+        fi
     fi
 
     device_version=$(grep -A1 '<key>ProductVersion</key>' "$version_plist" | grep '<string>' | sed -E 's/.*<string>([^<]+)<\/string>.*/\1/' | head -1)
@@ -269,7 +323,6 @@ elif [ "$1" = '--backup-activation-openssh' ] || [ "$1" = '--restore-activation-
         IDEVICEINFO_BIN="$(uname)/$(uname -m)/ideviceinfo"
     fi
     serial_number=""
-    device_udid=""
     device_model=""
     device_model_name=""
     if [ -n "$IDEVICEINFO_BIN" ]; then
@@ -286,16 +339,15 @@ elif [ "$1" = '--backup-activation-openssh' ] || [ "$1" = '--restore-activation-
         device_model_name=$("$IDEVICEINFO_BIN" -s -k ProductTypeName 2>/dev/null | tr -d '\r\n')
         [ -n "$device_model_name" ] || device_model_name=$("$IDEVICEINFO_BIN" -s -k DeviceName 2>/dev/null | tr -d '\r\n')
     fi
-    if [ -z "$serial_number" ]; then
-        device_model=${device_model:-UnknownModel}
-        device_model_name=${device_model_name:-UnknownName}
-        device_identifier="${device_model}-${device_model_name}-${device_version}"
-        device_identifier=$(echo "$device_identifier" | tr '/: ' '___')
-        echo_warn "[SERIAL_UNAVAILABLE] SerialNumber is unavailable; backup folder uses $device_identifier"
-        echo_warn "[SERIAL_UNAVAILABLE] Enter recovery mode to obtain the serial number, then rename this backup folder before restoring"
-    else
-        device_identifier="$serial_number"
+    if [ -z "$serial_number" ] && [ -n "$recovery_serial" ]; then
+        serial_number="$recovery_serial"
     fi
+    if [ -z "$serial_number" ]; then
+        echo_error "[ERROR] SerialNumber is unavailable; recovery-mode serial retrieval did not complete"
+        stop_openssh_proxy
+        exit 1
+    fi
+    device_identifier="$serial_number"
     if [ -z "$device_identifier" ]; then
         echo_error "[ERROR] Failed to determine a backup folder name"
         stop_openssh_proxy
@@ -413,14 +465,20 @@ elif [ "$1" = '--backup-activation' ]; then
         sleep .1
     fi
     "$(uname)"/"$(uname -m)"/iproxy 2222 22 > /dev/null 2>&1 &
-    serial_number=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/sbin/ioreg -l | grep IOPlatformSerialNumber | sed 's/.*IOPlatformSerialNumber\" = \"\(.*\)\"/\1/' | cut -d '\"' -f4")
+    if ! "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "test -e /mnt2/tmp"; then
+        "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/bin/mount_filesystems || true"
+    fi
+    ramdisk_version=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/bin/sw_vers -productVersion")
+    ramdisk_major=${ramdisk_version%%.*}
+    if [ "$ramdisk_major" -ge 15 ]; then
+        serial_number=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/mnt1/usr/sbin/ioreg -l | grep IOPlatformSerialNumber | sed 's/.*IOPlatformSerialNumber\" = \"\(.*\)\"/\1/' | cut -d '\"' -f4")
+    else
+        serial_number=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/sbin/ioreg -l | grep IOPlatformSerialNumber | sed 's/.*IOPlatformSerialNumber\" = \"\(.*\)\"/\1/' | cut -d '\"' -f4")
+    fi
     if [ -s userdata/activation_records/$serial_number/*_record.plist ] || [ -s userdata/activation_records/$serial_number/com.apple.commcenter.device_specific_nobackup.plist ] || [ -s userdata/activation_records/$serial_number/IC-Info.sisv ]; then
         echo_warn "Activation files exist, proceeding will overwrite previous files"; pause
     fi
     mkdir -p userdata/activation_records/$serial_number
-    if ! "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "test -e /mnt2/tmp"; then
-        "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/bin/mount_filesystems || true"
-    fi
     if "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "test -f /mnt2/containers/Data/System/*/Library/activation_records/*_record.plist"; then
         "$(uname)"/"$(uname -m)"/sshpass -p alpine scp -p -P2222 -o StrictHostKeyChecking=no "root@127.0.0.1:/mnt2/containers/Data/System/*/Library/activation_records/*_record.plist" userdata/activation_records/$serial_number > /dev/null 2>&1 || true    # Generally activation_record.plist, sometimes pod_record.plist
     else
@@ -477,7 +535,16 @@ elif [ "$1" = '--restore-activation' ]; then
         sleep .1
     fi
     "$(uname)"/"$(uname -m)"/iproxy 2222 22 > /dev/null 2>&1 &
-    serial_number=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/sbin/ioreg -l | grep IOPlatformSerialNumber | sed 's/.*IOPlatformSerialNumber\" = \"\(.*\)\"/\1/' | cut -d '\"' -f4")
+    if ! "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "test -e /mnt2/tmp"; then
+        "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/bin/mount_filesystems || true"
+    fi
+    ramdisk_version=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/bin/sw_vers -productVersion")
+    ramdisk_major=${ramdisk_version%%.*}
+    if [ "$ramdisk_major" -ge 15 ]; then
+        serial_number=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/mnt1/usr/sbin/ioreg -l | grep IOPlatformSerialNumber | sed 's/.*IOPlatformSerialNumber\" = \"\(.*\)\"/\1/' | cut -d '\"' -f4")
+    else
+        serial_number=$("$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/sbin/ioreg -l | grep IOPlatformSerialNumber | sed 's/.*IOPlatformSerialNumber\" = \"\(.*\)\"/\1/' | cut -d '\"' -f4")
+    fi
     if [ ! -e userdata/activation_records/$serial_number ]; then
         echo_error "Activation files not found"
         killall iproxy > /dev/null 2>&1 || true
@@ -485,9 +552,6 @@ elif [ "$1" = '--restore-activation' ]; then
             sudo killall usbmuxd > /dev/null 2>&1 || true
         fi
         exit
-    fi
-    if ! "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "test -e /mnt2/tmp"; then
-        "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/bin/mount_filesystems || true"
     fi
     if [ ! -s userdata/activation_records/$serial_number/*_record.plist ]; then
         echo_error "activation_record.plist not found"
@@ -511,7 +575,10 @@ elif [ "$1" = '--restore-activation' ]; then
     else
         "$(uname)"/"$(uname -m)"/sshpass -p alpine scp -p -P2222 -o StrictHostKeyChecking=no userdata/activation_records/$serial_number/IC-Info.sisv root@127.0.0.1:/mnt2/tmp
         "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "mkdir -p /mnt2/mobile/Library/FairPlay/iTunes_Control/iTunes"
-        "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "mv -vf /mnt2/tmp/IC-Info.sisv /mnt2/mobile/Library/FairPlay/iTunes_Control/iTunes"
+        "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "mv -vf /mnt2/tmp/IC-Info.sisv /mnt2/mobile/Library/FairPlay/iTunes_Control/iTunes || true"
+        if "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "test -f /mnt2/tmp/IC-Info.sisv"; then
+            "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "mv -vf /mnt2/tmp/IC-Info.sisv /mnt2/mobile/Media/Downloads; mv -vf /mnt2/mobile/Media/Downloads/IC-Info.sisv /mnt2/mobile/Library/FairPlay/iTunes_Control/iTunes"    # For iOS 18.0+
+        fi
         "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "chmod 664 /mnt2/mobile/Library/FairPlay/iTunes_Control/iTunes/IC-Info.sisv"
         "$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/sbin/chown mobile:mobile /mnt2/mobile/Library/FairPlay/iTunes_Control/iTunes/IC-Info.sisv"
     fi
@@ -1369,7 +1436,7 @@ elif [ "$1" = '--inject-openssh' ]; then
         exit 1
     fi
     if [ ! -f "openssh.tar" ]; then
-        echo_error "[ERROR] openssh.tar is missing from the SSHRD_Script_500 directory."
+        echo_error "[ERROR] openssh.tar is missing from the SSHRD_Script_501 directory."
         kill "$iproxy_pid" > /dev/null 2>&1 || true
         exit 1
     fi
@@ -1603,8 +1670,8 @@ elif [ "$1" = '--exit-recovery' ]; then
     check=$("$(uname)"/"$(uname -m)"/irecovery -q | grep CPID | sed 's/CPID: //')
     replace=$("$(uname)"/"$(uname -m)"/irecovery -q | grep MODEL | sed 's/MODEL: //')
     deviceid=$("$(uname)"/"$(uname -m)"/irecovery -q | grep PRODUCT | sed 's/PRODUCT: //')
-    device_serial=$("$(uname)"/"$(uname -m)"/irecovery -q | grep SRNM | sed 's/SRNM: //')
-    echo_text "CPID: "$check"    MODEL: "$replace"    PRODUCT: "$deviceid"    SN: "$device_serial""
+    ecid=$(printf "%d" "$("$(uname)"/"$(uname -m)"/irecovery -q | grep ECID | sed 's/ECID: //')")
+    echo_text "CPID: "$check"   MODEL: "$replace"   PRODUCT: "$deviceid"   ECID: "$ecid""
     "$(uname)"/"$(uname -m)"/irecovery -n
     exit
 elif [ "$1" = 'reset' ]; then
@@ -1645,7 +1712,8 @@ fi
 check=$("$(uname)"/"$(uname -m)"/irecovery -q | grep CPID | sed 's/CPID: //')
 replace=$("$(uname)"/"$(uname -m)"/irecovery -q | grep MODEL | sed 's/MODEL: //')
 deviceid=$("$(uname)"/"$(uname -m)"/irecovery -q | grep PRODUCT | sed 's/PRODUCT: //')
-echo_text "CPID: "$check"    MODEL: "$replace"    PRODUCT: "$deviceid""
+ecid=$(printf "%d" "$("$(uname)"/"$(uname -m)"/irecovery -q | grep ECID | sed 's/ECID: //')")
+echo_text "CPID: "$check"   MODEL: "$replace"   PRODUCT: "$deviceid"   ECID: "$ecid""
 
 if [ "$1" = 'boot' ]; then
     if [ ! -e sshramdisk/iBSS.img4 ] || [ ! -e sshramdisk/iBEC.img4 ] || [ ! -e sshramdisk/kernelcache.img4 ] || [ ! -e sshramdisk/devicetree.img4 ] || [ ! -e sshramdisk/ramdisk.img4 ] || [ ! -e sshramdisk/version.txt ]; then
@@ -1661,11 +1729,6 @@ if [ "$1" = 'boot' ]; then
     major=${major:-0}
     minor=${minor:-0}
     echo_text "Ramdisk Version: "$(cat sshramdisk/version.txt)""
-    
-    # iOS 15 ramdisk crashes when running `/usr/sbin/ioreg -l | grep IOPlatformSerialNumber` for unknown reason, which is used to get SN on ramdisk mode
-    if [ "$major" -eq 15 ]; then
-        echo_warn "iOS 15 ramdisk detected, if it crashes at saving/restoring activation files, use 14.6 ramdisk instead"; pause
-    fi
     
     if [ "$check" = '0x8960' ] && [ "$(uname)" = 'Linux' ]; then
         device_pwnd="$("$(uname)"/"$(uname -m)"/irecovery -q | grep "PWND" | cut -c 7-)"
@@ -1733,7 +1796,15 @@ if [ "$1" = 'boot' ]; then
     exit
 fi
 
-ipswurl=$(curl -sL "https://api.ipsw.me/v4/device/$deviceid?type=ipsw" | "$(uname)"/"$(uname -m)"/jq '.firmwares | .[] | select(.version=="'$1'")' | "$(uname)"/"$(uname -m)"/jq -s '.[0] | .url' --raw-output)
+if ([ "$deviceid" = 'iPad7,11' ] || [ "$deviceid" = 'iPad7,12' ]) && [ "$major" -ge 18 ]; then
+    echo_warn "Unable to patch 18.x iBSS and iBEC with current iBoot64Patcher, will create 17.0 ramdisk"; pause
+    ipswurl=$(curl -sL "https://api.ipsw.me/v4/device/$deviceid?type=ipsw" | "$(uname)"/"$(uname -m)"/jq '.firmwares | .[] | select(.version=="'17.0'")' | "$(uname)"/"$(uname -m)"/jq -s '.[0] | .url' --raw-output)
+elif ([ "$deviceid" = 'iPad6,3' ] || [ "$deviceid" = 'iPad6,4' ] || [ "$deviceid" = 'iPad6,7' ] || [ "$deviceid" = 'iPad6,8' ] || [ "$deviceid" = 'iPad6,11' ] || [ "$deviceid" = 'iPad6,12' ]) && [ "$major" -eq 16 ]; then
+    echo_warn "Unable to patch A9(X) 16.x iBSS and iBEC with current iBoot64Patcher, will create 16.4 ramdisk with pre-made iBSS.img4 and iBEC.img4"; pause
+    ipswurl=$(curl -sL "https://api.ipsw.me/v4/device/$deviceid?type=ipsw" | "$(uname)"/"$(uname -m)"/jq '.firmwares | .[] | select(.version=="'16.4'")' | "$(uname)"/"$(uname -m)"/jq -s '.[0] | .url' --raw-output)
+else
+    ipswurl=$(curl -sL "https://api.ipsw.me/v4/device/$deviceid?type=ipsw" | "$(uname)"/"$(uname -m)"/jq '.firmwares | .[] | select(.version=="'$1'")' | "$(uname)"/"$(uname -m)"/jq -s '.[0] | .url' --raw-output)
+fi
 
 if [ "$check" = '0x8960' ] && [ "$(uname)" = 'Linux' ]; then
     if [ -z "$("$(uname)"/"$(uname -m)"/irecovery -q | grep "PWND" | cut -c 7-)" ]; then
@@ -1790,10 +1861,7 @@ ibss_ivkey="$(sed -n "s/^"${replace}"_"${version}"_iBSS=\"\([^\"]*\)\"$/\1/p" ot
 kernelcache_ivkey="$(sed -n "s/^"${replace}"_"${version}"_Kernelcache=\"\([^\"]*\)\"$/\1/p" other/ivkey)"
 restoreramdisk_ivkey="$(sed -n "s/^"${replace}"_"${version}"_RestoreRamdisk=\"\([^\"]*\)\"$/\1/p" other/ivkey)"
 
-if [ "$major" -ge 18 ]; then    # iBSS and iBEC have been unencrypted since iOS 18
-    "$(uname)"/"$(uname -m)"/img4 -i work/"$(awk "/""${replace}""/{x=1}x&&/iBSS[.]/{print;exit}" work/BuildManifest.plist | grep '<string>' |cut -d\> -f2 |cut -d\< -f1 | sed 's/Firmware[/]dfu[/]//')" -o work/iBSS.dec
-    "$(uname)"/"$(uname -m)"/img4 -i work/"$(awk "/""${replace}""/{x=1}x&&/iBEC[.]/{print;exit}" work/BuildManifest.plist | grep '<string>' |cut -d\> -f2 |cut -d\< -f1 | sed 's/Firmware[/]dfu[/]//')" -o work/iBEC.dec
-elif [ "$check" = '0x8960' ]; then
+if [ "$check" = '0x8960' ]; then
     "$(uname)"/"$(uname -m)"/img4 -i work/"$(awk "/""${replace}""/{x=1}x&&/iBSS[.]/{print;exit}" work/BuildManifest.plist | grep '<string>' |cut -d\> -f2 |cut -d\< -f1 | sed 's/Firmware[/]dfu[/]//')" -o work/iBSS.dec -k "$ibss_ivkey"
     "$(uname)"/"$(uname -m)"/img4 -i work/"$(awk "/""${replace}""/{x=1}x&&/iBEC[.]/{print;exit}" work/BuildManifest.plist | grep '<string>' |cut -d\> -f2 |cut -d\< -f1 | sed 's/Firmware[/]dfu[/]//')" -o work/iBEC.dec -k "$ibec_ivkey"
 else
@@ -1805,6 +1873,9 @@ if ([ "$major" -eq 10 ] && [ "$minor" -lt 3 ] || [ "$major" -lt 10 ]) || ([ "$ma
     "$(uname)"/"$(uname -m)"/img4 -i work/iBSS.patched -o sshramdisk/iBSS.img4 -M work/IM4M -A -T ibss
     "$(uname)"/"$(uname -m)"/kairos work/iBEC.dec work/iBEC.patched -b "rd=md0 debug=0x2014e -v wdt=-1 `if [ -z "$2" ]; then :; else echo "$2=$3"; fi` `if [ "$check" = '0x8960' ] || [ "$check" = '0x7000' ] || [ "$check" = '0x7001' ]; then echo "nand-enable-reformat=1 -restore"; fi` `if [ "$major" -lt 10 ]; then echo "amfi=0xff cs_enforcement_disable=1"; fi`" -n
     "$(uname)"/"$(uname -m)"/img4 -i work/iBEC.patched -o sshramdisk/iBEC.img4 -M work/IM4M -A -T ibec
+elif ([ "$deviceid" = 'iPad6,3' ] || [ "$deviceid" = 'iPad6,4' ] || [ "$deviceid" = 'iPad6,7' ] || [ "$deviceid" = 'iPad6,8' ] || [ "$deviceid" = 'iPad6,11' ] || [ "$deviceid" = 'iPad6,12' ]) && [ "$major" -eq 16 ]; then
+    cp -v other/16.4/"$replace"_16.4_iBSS.img4 sshramdisk/iBSS.img4
+    cp -v other/16.4/"$replace"_16.4_iBEC.img4 sshramdisk/iBEC.img4
 else
     "$(uname)"/"$(uname -m)"/iBoot64Patcher work/iBSS.dec work/iBSS.patched
     "$(uname)"/"$(uname -m)"/img4 -i work/iBSS.patched -o sshramdisk/iBSS.img4 -M work/IM4M -A -T ibss

@@ -1,0 +1,7 @@
+../"$(uname)"/"$(uname -m)"/sshpass -p alpine scp -p -P2222 -o StrictHostKeyChecking=no com.apple.purplebuddy.plist root@127.0.0.1:/mnt2/mobile/Library/Preferences
+../"$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "chmod 777 /mnt2/mobile/Library/Preferences/com.apple.purplebuddy.plist"
+../"$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/sbin/chown mobile:mobile /mnt2/mobile/Library/Preferences/com.apple.purplebuddy.plist"
+../"$(uname)"/"$(uname -m)"/sshpass -p alpine scp -p -P2222 -o StrictHostKeyChecking=no com.apple.MobileAsset.plist root@127.0.0.1:/mnt2/mobile/Library/Preferences
+../"$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "chmod 777 /mnt2/mobile/Library/Preferences/com.apple.MobileAsset.plist"
+../"$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/sbin/chown mobile:mobile /mnt2/mobile/Library/Preferences/com.apple.MobileAsset.plist"
+../"$(uname)"/"$(uname -m)"/sshpass -p alpine ssh root@127.0.0.1 -p2222 -o StrictHostKeyChecking=no "/usr/bin/plutil -key com.apple.mobile.softwareupdated -true /mnt2/db/com.apple.xpc.launchd/disabled.plist; /usr/bin/plutil -key com.apple.OTATaskingAgent -true /mnt2/db/com.apple.xpc.launchd/disabled.plist; /usr/bin/plutil -key com.apple.softwareupdateservicesd -true /mnt2/db/com.apple.xpc.launchd/disabled.plist; /usr/bin/plutil -key com.apple.thermalmonitord -true /mnt2/db/com.apple.xpc.launchd/disabled.plist"

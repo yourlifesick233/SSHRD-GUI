@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>MobileAssetAssetAudience</key>
+	<string>1195a98c-04c7-43cb-90d6-d60267feff10</string>
+	<key>MobileAssetSUAllowOSVersionChange</key>
+	<false/>
+	<key>MobileAssetSUAllowSameVersionFullReplacement</key>
+	<false/>
+	<key>MobileAssetServerURL-com.apple.MobileAsset.MobileSoftwareUpdate.UpdateBrain</key>
+	<string></string>
+	<key>MobileAssetServerURL-com.apple.MobileAsset.RecoveryOSUpdate</key>
+	<string></string>
+	<key>MobileAssetServerURL-com.apple.MobileAsset.RecoveryOSUpdateBrain</key>
+	<string></string>
+	<key>MobileAssetServerURL-com.apple.MobileAsset.SoftwareUpdate</key>
+	<string></string>
+</dict>
+</plist>

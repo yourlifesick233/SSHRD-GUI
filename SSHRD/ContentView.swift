@@ -56,7 +56,7 @@ final class LanguageManager: ObservableObject {
         "SHSH 管理": "SHSH Management",
         "高级 & 实用": "Advanced & Utilities",
         "实用功能": "Utilities",
-        "破解锁屏密码(32bit iOS7-8)": "Brute-force Passcode (32-bit iOS 7-8)",
+        "破解锁屏密码": "Brute-force Passcode ",
         "安装 TrollStore": "Install TrollStore",
         "清理缓存": "Clean Cache",
         "内置越狱工具": "Bundled Jailbreak",
@@ -73,6 +73,8 @@ final class LanguageManager: ObservableObject {
         "检测到脚本错误，请查看控制台输出。": "A script error was detected. Check the console output.",
         "未读取到序列号": "Serial Number Unavailable",
         "请进入恢复模式获取序列号，并修改备份激活文件文件夹的名称。": "Enter recovery mode to obtain the serial number, then rename the activation backup folder.",
+        "正在获取序列号": "Obtaining Serial Number",
+        "无法读取系统版本，设备将暂时进入恢复模式读取序列号。": "SystemVersion.plist could not be read. The device will temporarily enter recovery mode to obtain its serial number.",
         "需要先越狱": "Jailbreak Required",
         "未检测到 /mnt1/.cydia_no_stash，请先完成越狱后再注入 OpenSSH。": "The /mnt1/.cydia_no_stash marker was not found. Jailbreak the device before injecting OpenSSH.",
         "输入 iOS 版本生成 Ramdisk": "Enter iOS version to build ramdisk",
@@ -81,6 +83,7 @@ final class LanguageManager: ObservableObject {
         "设备信息读取": "Device Info",
         "通过 ideviceinfo 读取连接设备的信息（正常模式）": "Reads device info via ideviceinfo (normal mode)",
         "刷新": "Refresh",
+        "关机": "Shut Down",
         "正在读取设备信息…": "Reading device info…",
         "暂无设备信息": "No device info",
         "连接设备后自动刷新（也可点「刷新」）": "Auto-refreshes when a device is connected (or tap Refresh)",
@@ -143,9 +146,15 @@ final class LanguageManager: ObservableObject {
         "确认安装 kok3shi9 越狱？": "Install the kok3shi9 jailbreak?",
         "是否重启设备？": "Restart the device?",
         "是否现在重启设备以生效？": "Restart now to apply changes?",
+        "确认关机？": "Shut down the device?",
+        "确认重启设备？": "Restart the device?",
+        "按回车继续": "Press Enter to continue",
+        "TrollStore 兼容性提示": "TrollStore compatibility notice",
+        "TrollStore 仅支持 iOS 14.0-16.6.1、16.7 (20H18) 和 17.0。是否继续？": "TrollStore supports iOS 14.0-16.6.1, 16.7 (20H18), and 17.0 only. Continue?",
         "Hacktivate 已完成。是否现在重启设备以使更改生效？": "Hacktivate is complete. Restart now to apply the changes?",
         "确认设备状态": "Confirm Device State",
         "设备是否已回到锁屏/主屏幕？\n确认后继续完成越狱。": "Is the device back at the lock/home screen?\nConfirm to continue the jailbreak.",
+        "设备是否已回到锁屏/主屏幕？\n确认后继续通过 OpenSSH 提取激活文件。": "Is the device back at the lock/home screen?\nConfirm to continue extracting activation files through OpenSSH.",
         "按回车返回": "Press Enter to Return",
         "当前系统版本不受支持，点击继续返回。": "The current iOS version is unsupported. Click Continue to go back.",
         "输入 iOS 版本": "Enter iOS Version",
@@ -291,7 +300,7 @@ struct ContentView: View {
         ]),
         (lang.tr("高级 & 实用"), [
             ToolSection(title: lang.tr("实用功能"), tools: [
-                ToolAction(title: lang.tr("破解锁屏密码(32bit iOS7-8)"), icon: "key.fill", color: .orange, arg: "--brute-force"),
+                ToolAction(title: lang.tr("破解锁屏密码"), icon: "key.fill", color: .orange, arg: "--brute-force"),
                 ToolAction(title: lang.tr("安装 TrollStore"), icon: "app.badge.checkmark.fill", color: .blue, arg: "--install-trollstore"),
                 ToolAction(title: lang.tr("清理缓存"), icon: "trash.fill", color: .gray, arg: "clean"),
             ]),
@@ -582,6 +591,18 @@ struct ContentView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled(deviceInfoReader.isLoading)
+                Button {
+                    confirmPowerAction(arg: "shutdown", title: lang.tr("确认关机？"))
+                } label: {
+                    Label(lang.tr("关机"), systemImage: "power.circle")
+                }
+                .buttonStyle(.bordered)
+                Button {
+                    confirmPowerAction(arg: "restart", title: lang.tr("确认重启设备？"))
+                } label: {
+                    Label(lang.tr("重启设备"), systemImage: "restart.circle")
+                }
+                .buttonStyle(.bordered)
             }
 
             HStack(spacing: 8) {
@@ -646,6 +667,18 @@ struct ContentView: View {
         }
         .onDisappear {
             deviceInfoReader.stopAutoRefresh()
+        }
+    }
+
+    private func confirmPowerAction(arg: String, title: String) {
+        let alert = NSAlert()
+        alert.messageText = title
+        alert.informativeText = lang.tr("是否继续？")
+        alert.alertStyle = .warning
+        alert.addButton(withTitle: lang.tr("确定"))
+        alert.addButton(withTitle: lang.tr("取消"))
+        if alert.runModal() == .alertFirstButtonReturn {
+            runner.runPowerAction(arg)
         }
     }
 
@@ -1664,15 +1697,15 @@ class ScriptRunner: ObservableObject {
 
     static func locateScriptFolder() -> String? {
         if let resourcePath = Bundle.main.resourcePath {
-            let scriptPath = (resourcePath as NSString).appendingPathComponent("SSHRD_Script_500/sshrd.sh")
+            let scriptPath = (resourcePath as NSString).appendingPathComponent("SSHRD_Script_501/sshrd.sh")
             if FileManager.default.fileExists(atPath: scriptPath) {
-                return (resourcePath as NSString).appendingPathComponent("SSHRD_Script_500")
+                return (resourcePath as NSString).appendingPathComponent("SSHRD_Script_501")
             }
         }
         if let path = Bundle.main.path(forResource: "sshrd", ofType: "sh") {
             return (path as NSString).deletingLastPathComponent
         }
-        if let path = Bundle.main.path(forResource: "sshrd", ofType: "sh", inDirectory: "SSHRD_Script_500") {
+        if let path = Bundle.main.path(forResource: "sshrd", ofType: "sh", inDirectory: "SSHRD_Script_501") {
             return (path as NSString).deletingLastPathComponent
         }
         return nil
@@ -1944,6 +1977,17 @@ class ScriptRunner: ObservableObject {
                 alert.addButton(withTitle: LanguageManager.tr("确定"))
                 alert.runModal()
             }
+        } else if lowered.contains("serial_recovery") &&
+                    !consumedPromptKeys.contains("openssh_serial_recovery") {
+            consumedPromptKeys.insert("openssh_serial_recovery")
+            DispatchQueue.main.async {
+                let alert = NSAlert()
+                alert.messageText = LanguageManager.tr("正在获取序列号")
+                alert.informativeText = LanguageManager.tr("无法读取系统版本，设备将暂时进入恢复模式读取序列号。")
+                alert.alertStyle = .informational
+                alert.addButton(withTitle: LanguageManager.tr("确定"))
+                alert.runModal()
+            }
         } else if lowered.contains("serial_unavailable") &&
                     !consumedPromptKeys.contains("openssh_serial_unavailable") {
             consumedPromptKeys.insert("openssh_serial_unavailable")
@@ -1990,13 +2034,21 @@ class ScriptRunner: ObservableObject {
             if lowered.contains("jailbreak files installed successfully") {
                 return ("reboot_now", .confirmYN, LanguageManager.tr("是否重启设备？"), LanguageManager.tr("是否现在重启设备以生效？"))
             }
+            if lowered.contains("is the device back at the lock screen/home screen after exiting recovery") {
+                return ("openssh_device_back", .confirmYes, LanguageManager.tr("确认设备状态"), LanguageManager.tr("设备是否已回到锁屏/主屏幕？\n确认后继续通过 OpenSSH 提取激活文件。"))
+            }
             if lowered.contains("is the device back")
                 || lowered.contains("lock screen or home screen") {
                 return ("device_back", .confirmYes, LanguageManager.tr("确认设备状态"), LanguageManager.tr("设备是否已回到锁屏/主屏幕？\n确认后继续完成越狱。"))
             }
             if lowered.contains("press enter to return")
-                || lowered.contains("kok3shi9 jailbreak only supports") {
-                return ("press_enter", .pressEnter, LanguageManager.tr("按回车返回"), LanguageManager.tr("当前系统版本不受支持，点击继续返回。"))
+                || lowered.contains("press enter/return to continue")
+                || lowered.contains("kok3shi9 jailbreak only supports")
+                || lowered.contains("only compatible with ios") {
+                let trollstore = lowered.contains("only compatible with ios 14.0-16.6.1")
+                return ("press_enter_\(trollstore ? "trollstore" : "generic")", .pressEnter,
+                        trollstore ? LanguageManager.tr("TrollStore 兼容性提示") : LanguageManager.tr("按回车返回"),
+                        trollstore ? LanguageManager.tr("TrollStore 仅支持 iOS 14.0-16.6.1、16.7 (20H18) 和 17.0。是否继续？") : LanguageManager.tr("按回车继续"))
             }
             if lowered.contains("please enter ios version") {
                 return ("ios_version", .text, LanguageManager.tr("输入 iOS 版本"), LanguageManager.tr("请输入 iOS 版本号"))
@@ -2027,6 +2079,43 @@ class ScriptRunner: ObservableObject {
         }
         let scriptPath = (scriptDir as NSString).appendingPathComponent("sshrd.sh")
         executeScript(scriptPath: scriptPath, scriptDir: scriptDir, arg: arg, syncTarget: syncTarget)
+    }
+
+    func runPowerAction(_ command: String) {
+        guard !isRunning else { return }
+        guard let diagnostics = Self.bundledTool(named: "idevicediagnostics") else {
+            appendOutput("[ERR] 找不到内置 idevicediagnostics！\n")
+            return
+        }
+        isRunning = true
+        appendOutput("\n[System] 直接执行设备电源操作: idevicediagnostics \(command)\n")
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            guard let self else { return }
+            let task = Process()
+            task.executableURL = URL(fileURLWithPath: diagnostics)
+            task.arguments = [command]
+            let outputPipe = Pipe()
+            task.standardOutput = outputPipe
+            task.standardError = outputPipe
+            do {
+                try task.run()
+                let output = outputPipe.fileHandleForReading.readDataToEndOfFile()
+                task.waitUntilExit()
+                let text = String(data: output, encoding: .utf8) ?? ""
+                DispatchQueue.main.async {
+                    if !text.isEmpty { self.appendOutput(text) }
+                    self.isRunning = false
+                    self.appendOutput(task.terminationStatus == 0
+                        ? "\n[System] 设备电源操作已完成。\n"
+                        : "\n[System] 设备电源操作失败（状态码 \(task.terminationStatus)）。\n")
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    self.isRunning = false
+                    self.appendOutput("\n[ERR] 无法执行设备电源操作: \(error.localizedDescription)\n")
+                }
+            }
+        }
     }
     
     private func executeScript(scriptPath: String, scriptDir: String, arg: String, syncTarget: String?) {

@@ -2,10 +2,16 @@
 
 本项目由 **SwiftUI** 编写，支持 **Apple Silicon（arm64）** 与 **Intel（x86_64）** 架构，最低系统要求为 **macOS 12.0**。
 
-本项目基于 [iPh0ne4s/SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 的 SSHRD_Script 500 版本开发，并通过图形界面整合设备维护功能。
+本项目基于 [iPh0ne4s/SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 的 SSHRD_Script 501 版本开发，并通过图形界面整合设备维护功能。
 
 ## 更新日志
-2026/8/31 
+2026/9/16
+- 更新项目为 SSHRD_Script 501 版本，修复高系统ipad无法生成ibss/ibec的问题，修复iOS15和17使用ioreg获取序列号会panic的问题
+- 新增正常模式的关机与重启选项
+- 修改了通过Openssh备份激活文件的命名方式
+- 修复部分bug
+
+2026/8/31
 - 更新项目为 SSHRD_Script 500 版本，修改了sshrd.sh和ssh.tar.gz
 - 新增功能：OpenSSH插件注入，通过OpenSSH备份激活文件与还原激活文件
 - 修复英文映射不完全
@@ -52,7 +58,7 @@
 ## 鸣谢
 
 - [Nathan / verygenericname](https://github.com/verygenericname)：原始 [SSHRD_Script](https://github.com/verygenericname/SSHRD_Script) 及相关工具链；
-- [iPh0ne4s / Setup.app](https://github.com/iPh0ne4s)：[SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 改版与 SSHRD_Script 500 基础；
+- [iPh0ne4s / Setup.app](https://github.com/iPh0ne4s)：[SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 改版与 SSHRD_Script 501 基础；
 - [LukeZGD](https://github.com/LukeZGD)：[Legacy-iOS-Kit](https://github.com/LukeZGD/Legacy-iOS-Kit)、OpenSSH 和设备处理相关参考；
 - [libimobiledevice](https://github.com/libimobiledevice)：ideviceinfo、afcclient、idevicediagnostics 等设备工具；
 - [OpenSSL](https://github.com/openssl)：内置工具使用的加密库；
