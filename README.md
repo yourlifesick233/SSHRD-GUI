@@ -5,6 +5,17 @@
 本项目基于 [iPh0ne4s/SSHRD_Script](https://github.com/iPh0ne4s/SSHRD_Script) 的 SSHRD_Script 501 版本开发，并通过图形界面整合设备维护功能。
 
 ## 更新日志
+2026/12/28
+- 同步 SSHRD_Script 505 实用工具：移除 Setup.app、禁用温控 (Thermalmonitord)、移除 iCloud 账户、跳过激活向导、同步设备时间、清除 NVRAM
+- 新增隐藏与恢复「软件更新」入口（修改 `General.plist`，自动双备份至设备端与 `userdata/general_plist/<系统版本>/`）
+- 新增隐藏与恢复「抹掉所有内容和设置」入口（修改 `Reset.plist`，移除 `fullErase` 及 `PSGroupCell`，自动双备份至设备端与 `userdata/reset_plist/<系统版本>/`）
+- 支持备份自动同步至桌面 `SSHRD_Backups/`
+
+2026/11/26
+- 重构gui页面
+- 修复大量bug
+- 新增部分功能
+
 2026/9/16
 - 更新项目为 SSHRD_Script 501 版本，修复高系统ipad无法生成ibss/ibec的问题，修复iOS15和17使用ioreg获取序列号会panic的问题
 - 新增正常模式的关机与重启选项
@@ -40,6 +51,12 @@
 - TrollStore 安装
 - kok3shi9越狱 注入
 - Openssh 注入
+- 移除 Setup.app
+- 隐藏/恢复「软件更新」入口（`General.plist`）与「抹掉所有内容和设置」入口（`Reset.plist`）
+- 禁用温控 (Thermalmonitord)
+- 移除 iCloud 账户
+- 跳过激活向导
+- 同步设备时间 / 清除 NVRAM
 
 
 ## 项目改动与整合
